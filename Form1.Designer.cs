@@ -28,140 +28,156 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
-            button2 = new Button();
-            button3 = new Button();
-            button4 = new Button();
+            buttonXY = new Button();
             label1 = new Label();
-            button5 = new Button();
             textBox3 = new TextBox();
-            button6 = new Button();
+            buttonTicket = new Button();
+            checkRandTheme = new CheckBox();
+            richTextBox1 = new RichTextBox();
+            labelTotalTicket = new Label();
+            checkSaveTicket = new CheckBox();
+            buttonClearList = new Button();
+            button1 = new Button();
+            button2 = new Button();
             SuspendLayout();
             // 
-            // button1
+            // buttonXY
             // 
-            button1.Location = new Point(126, 30);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 0;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(126, 1);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(100, 23);
-            textBox1.TabIndex = 1;
-            // 
-            // textBox2
-            // 
-            textBox2.Location = new Point(232, 1);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(100, 23);
-            textBox2.TabIndex = 1;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(126, 59);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 2;
-            button2.Text = "button2";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click;
-            // 
-            // button3
-            // 
-            button3.Location = new Point(126, 88);
-            button3.Name = "button3";
-            button3.Size = new Size(75, 23);
-            button3.TabIndex = 3;
-            button3.Text = "button3";
-            button3.UseVisualStyleBackColor = true;
-            button3.Click += button3_Click;
-            // 
-            // button4
-            // 
-            button4.Location = new Point(3, 218);
-            button4.Name = "button4";
-            button4.Size = new Size(75, 23);
-            button4.TabIndex = 4;
-            button4.Text = "button4";
-            button4.UseVisualStyleBackColor = true;
-            button4.Click += button4_Click;
+            buttonXY.Location = new Point(178, 347);
+            buttonXY.Name = "buttonXY";
+            buttonXY.Size = new Size(169, 23);
+            buttonXY.TabIndex = 4;
+            buttonXY.Text = "Определить координаты";
+            buttonXY.UseVisualStyleBackColor = true;
+            buttonXY.Click += button4_Click;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(3, 144);
+            label1.Location = new Point(3, 7);
             label1.Name = "label1";
             label1.Size = new Size(38, 15);
             label1.TabIndex = 5;
             label1.Text = "label1";
             // 
-            // button5
-            // 
-            button5.Location = new Point(116, 209);
-            button5.Name = "button5";
-            button5.Size = new Size(100, 23);
-            button5.TabIndex = 6;
-            button5.Text = "button5";
-            button5.UseVisualStyleBackColor = true;
-            button5.Click += button5_Click;
-            // 
             // textBox3
             // 
-            textBox3.Location = new Point(116, 180);
+            textBox3.Location = new Point(3, 38);
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(206, 23);
             textBox3.TabIndex = 7;
             // 
-            // button6
+            // buttonTicket
             // 
-            button6.Location = new Point(222, 209);
-            button6.Name = "button6";
-            button6.Size = new Size(100, 23);
-            button6.TabIndex = 8;
-            button6.Text = "button6";
-            button6.UseVisualStyleBackColor = true;
-            button6.Click += button6_Click;
+            buttonTicket.Location = new Point(3, 68);
+            buttonTicket.Name = "buttonTicket";
+            buttonTicket.Size = new Size(346, 43);
+            buttonTicket.TabIndex = 8;
+            buttonTicket.Text = "Случайный билет (CTRL+R)";
+            buttonTicket.UseVisualStyleBackColor = true;
+            buttonTicket.MouseUp += buttonTicket_MouseUp;
+            // 
+            // checkRandTheme
+            // 
+            checkRandTheme.AutoSize = true;
+            checkRandTheme.Location = new Point(215, 32);
+            checkRandTheme.Name = "checkRandTheme";
+            checkRandTheme.Size = new Size(115, 19);
+            checkRandTheme.TabIndex = 11;
+            checkRandTheme.Text = "Случайная тема";
+            checkRandTheme.UseVisualStyleBackColor = true;
+            // 
+            // richTextBox1
+            // 
+            richTextBox1.Location = new Point(3, 114);
+            richTextBox1.Name = "richTextBox1";
+            richTextBox1.ReadOnly = true;
+            richTextBox1.Size = new Size(344, 200);
+            richTextBox1.TabIndex = 12;
+            richTextBox1.Text = "";
+            // 
+            // labelTotalTicket
+            // 
+            labelTotalTicket.AutoSize = true;
+            labelTotalTicket.Location = new Point(3, 321);
+            labelTotalTicket.Name = "labelTotalTicket";
+            labelTotalTicket.Size = new Size(0, 15);
+            labelTotalTicket.TabIndex = 13;
+            // 
+            // checkSaveTicket
+            // 
+            checkSaveTicket.AutoSize = true;
+            checkSaveTicket.Location = new Point(215, 50);
+            checkSaveTicket.Name = "checkSaveTicket";
+            checkSaveTicket.Size = new Size(138, 19);
+            checkSaveTicket.TabIndex = 14;
+            checkSaveTicket.Text = "Сохраненые билеты";
+            checkSaveTicket.UseVisualStyleBackColor = true;
+            // 
+            // buttonClearList
+            // 
+            buttonClearList.Location = new Point(3, 347);
+            buttonClearList.Name = "buttonClearList";
+            buttonClearList.Size = new Size(169, 23);
+            buttonClearList.TabIndex = 15;
+            buttonClearList.Text = "Очистить список";
+            buttonClearList.UseVisualStyleBackColor = true;
+            buttonClearList.Click += buttonClearList_Click;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(179, 322);
+            button1.Name = "button1";
+            button1.Size = new Size(169, 23);
+            button1.TabIndex = 16;
+            button1.Text = "Бумажные тесты";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
+            // button2
+            // 
+            button2.Location = new Point(3, 322);
+            button2.Name = "button2";
+            button2.Size = new Size(169, 23);
+            button2.TabIndex = 17;
+            button2.Text = "Сохранить";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(413, 266);
-            Controls.Add(button6);
-            Controls.Add(textBox3);
-            Controls.Add(button5);
-            Controls.Add(label1);
-            Controls.Add(button4);
-            Controls.Add(button3);
+            ClientSize = new Size(350, 376);
             Controls.Add(button2);
-            Controls.Add(textBox2);
-            Controls.Add(textBox1);
             Controls.Add(button1);
+            Controls.Add(buttonClearList);
+            Controls.Add(checkSaveTicket);
+            Controls.Add(labelTotalTicket);
+            Controls.Add(richTextBox1);
+            Controls.Add(checkRandTheme);
+            Controls.Add(buttonTicket);
+            Controls.Add(textBox3);
+            Controls.Add(label1);
+            Controls.Add(buttonXY);
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "Form1";
-            Text = "Form1";
+            Text = "App.ADrive";
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private Button button1;
-        private TextBox textBox1;
-        private TextBox textBox2;
-        private Button button2;
-        private Button button3;
-        private Button button4;
+        private Button buttonXY;
         private Label label1;
-        private Button button5;
         private TextBox textBox3;
-        private Button button6;
+        private Button buttonTicket;
+        private CheckBox checkRandTheme;
+        private RichTextBox richTextBox1;
+        private Label labelTotalTicket;
+        private CheckBox checkSaveTicket;
+        private Button buttonClearList;
+        private Button button1;
+        private Button button2;
     }
 }

@@ -1,35 +1,43 @@
-using ADriveMouseSimulatorForm.BL;
-using static System.Windows.Forms.AxHost;
+using ADriveMouseSimulatorForm.App;
+using ADriveMouseSimulatorForm.App.BL;
+using ADriveMouseSimulatorForm.App.Models;
+using ADriveMouseSimulatorForm.App.UI;
+using ClosedXML.Excel;
+using NHotkey;
+using NHotkey.WindowsForms;
+using static System.Net.WebRequestMethods;
 
 namespace ADriveMouseSimulatorForm
 {
     public partial class Form1 : Form
     {
         private static TicketBL TicketBL;
-
+        private int _totalTicket { get; set; } = 0;
+        private Ticket lastTicket { get; set; }
         public Form1()
         {
             InitializeComponent();
-            this.textBox1.Text = "1";
-            this.textBox2.Text = "1";
             this.textBox3.Text = "1";
-
+            this.label1.Text = "";
             TicketBL = new TicketBL();
+            HotkeyManager.Current.AddOrReplace("MyHotkey", Keys.Control | Keys.R, OnHotkeyPressed);
+            HotkeyManager.Current.AddOrReplace("MyHotkeySpecTicket", Keys.Control | Keys.S, OnHotkeyAddSpecTicket);
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void OnHotkeyAddSpecTicket(object? sender, HotkeyEventArgs e)
         {
-            MouseSimulator.MoveAndClick(Convert.ToInt32(this.textBox1.Text), Convert.ToInt32(this.textBox2.Text));
+            if (lastTicket is null)
+                return;
+
+            Program.ADriveDB.InsertAsync<Ticket>(lastTicket);
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void OnHotkeyPressed(object? sender, HotkeyEventArgs e)
         {
-            MouseSimulator.MoveClickAndEnter(Convert.ToInt32(this.textBox1.Text), Convert.ToInt32(this.textBox2.Text));
-        }
+            var mouseArgs = new MouseEventArgs(MouseButtons.Left, 1, 0, 0, 0);
+            this.buttonTicket_MouseUp(null, mouseArgs);
+            e.Handled = true;
 
-        private void button3_Click(object sender, EventArgs e)
-        {
-            MouseSimulator.MoveAndClick3(Convert.ToInt32(this.textBox1.Text), Convert.ToInt32(this.textBox2.Text));
         }
 
         private void button4_Click(object sender, EventArgs e)
@@ -37,57 +45,88 @@ namespace ADriveMouseSimulatorForm
             MouseSimulator.GetCursorPos(out Point currentPos);
             this.label1.Text = ($"Текущая позиция: ({currentPos.X}, {currentPos.Y})");
         }
-
-        private void button5_Click(object sender, EventArgs e)
+        private List<int> GetListThemes(int inputThemeNumber)
         {
-            // int inputThemeNumber = Convert.ToInt32(this.textBox3.Text);
-            //Theme selectedTheme = themes[inputThemeNumber - 1];
-            //int ticketCount = selectedTheme.TicketCount;
+            if (this.checkSaveTicket.Checked)
+                return TicketBL.GetListSaveThemes(inputThemeNumber, this.checkRandTheme.Checked);
 
-            //// Генерация случайного номера билета
-            //Random rand = new Random();
-            ////int ticketNumber = rand.Next(1, ticketCount + 1);
-            //int ticketNumber = GetRandomTicket(ticketCount, inputThemeNumber);
+            if (this.checkRandTheme.Checked)
+                return TicketBL.GetListThemes(inputThemeNumber);
 
+            return new List<int>();
+        }
 
-            //// Вычисление координат
-            //int row = (ticketNumber - 1) / TicketsPerRow;
+        private List<int> GetListTicket(int inputThemeNumber)
+        {
+            if (this.checkSaveTicket.Checked)
+                return TicketBL.GetSaveListTicket(inputThemeNumber);
 
+            if (this.checkRandTheme.Checked)
+                return TicketBL.GetListTicket(inputThemeNumber);
 
-            //int col = (ticketNumber - 1) % TicketsPerRow;
-            //int x = StartX + col * StepX;
-
-            //int y = StartY + row * StepY;
-
-            //MouseSimulator.GetCursorPos(out Point currentPos);
-
-            //string message = $"Выбрана тема {inputThemeNumber}, билет №{ticketNumber}"
-            //                + Environment.NewLine
-            //                + $"Текущая позиция: ({currentPos.X}, {currentPos.Y})";
-
-            //this.label1.Text = message;
-
-            //MouseSimulator.MoveAndClick3(x, y);
-             var f = TicketBL.GetTicketNumberFromRange(1,2);
+            return TicketBL.GetListTicket(inputThemeNumber);
         }
 
 
-
-        private void button6_Click(object sender, EventArgs e)
+        private void buttonTicket_MouseUp(object sender, MouseEventArgs e)
         {
             int inputThemeNumber = Convert.ToInt32(this.textBox3.Text);
+            var listThemes = GetListThemes(inputThemeNumber);
 
-            int ticketNumber = TicketBL.GetTicketNumber(inputThemeNumber);
-            var resultXY = TicketBL.GetXY(ticketNumber);
+            if (listThemes.Count != 0)
+            {
+                inputThemeNumber = TicketBL.GetRandThemeNumber(listThemes);
+                var resultThemesXY = TicketBL.GetThemesXY(inputThemeNumber);
 
-            MouseSimulator.MoveClickAndEnter(resultXY.x, resultXY.y);
+                MouseSimulator.MoveAndClick(resultThemesXY.x, resultThemesXY.y);
+                Thread.Sleep(300);
+            }
+
+            var listTicket = GetListTicket(inputThemeNumber);
+
+            int ticketNumber = TicketBL.GetRandTicket(listTicket, inputThemeNumber);
+
+            if (ticketNumber == 0)
+                return;
+
+            var resultXY = TicketBL.GetTicketXY(ticketNumber);
+
+            lastTicket = new Ticket(inputThemeNumber, ticketNumber);
+
+            if (e.Button == MouseButtons.Left)
+                MouseSimulator.MoveClickAndEnter(resultXY.x, resultXY.y);
+            else
+                MouseSimulator.Move(resultXY.x, resultXY.y);
 
             MouseSimulator.GetCursorPos(out Point currentPos);
 
             string message = $"Выбрана тема {inputThemeNumber}, билет №{ticketNumber}"
-                           + Environment.NewLine
-                           + $"Текущая позиция: ({currentPos.X}, {currentPos.Y})";
+                           + Environment.NewLine;
             this.label1.Text = message;
+
+            this.richTextBox1.AppendText($"Выбрана тема {inputThemeNumber}, билет №{ticketNumber}" + Environment.NewLine);
+
+            if (e.Button == MouseButtons.Left)
+                MouseSimulator.Move(900, 800);
+
+            _totalTicket++;
+            this.labelTotalTicket.Text = $"Количество билетов - {_totalTicket.ToString()}";
+        }
+
+        private void buttonClearList_Click(object sender, EventArgs e)
+        {
+            this.richTextBox1.Text = string.Empty;
+            TicketBL.CounterTicket = 0;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            new PaperTicketForm().ShowDialog();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            AppSettings.Instance.Save();
         }
     }
 }
