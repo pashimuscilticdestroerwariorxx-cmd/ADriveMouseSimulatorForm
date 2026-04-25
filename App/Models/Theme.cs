@@ -1,4 +1,4 @@
-﻿namespace ADriveMouseSimulatorForm
+﻿namespace ADriveMouseSimulatorForm.App.Models
 {
     class Theme
     {

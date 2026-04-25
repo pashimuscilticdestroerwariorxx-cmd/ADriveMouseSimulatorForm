@@ -12,6 +12,9 @@
     <PackageReference Include="ClosedXML" Version="0.105.0" />
     <PackageReference Include="Microsoft.Extensions.FileSystemGlobbing" Version="10.0.6" />
     <PackageReference Include="NHotkey.WindowsForms" Version="4.0.0" />
+    <PackageReference Include="Raycoon.Serilog.Sinks.SQLite" Version="1.2.1" />
+    <PackageReference Include="Serilog.Sinks.Debug" Version="3.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
     <PackageReference Include="SoftCircuits.WinSettings" Version="3.0.2" />
     <PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
   </ItemGroup>

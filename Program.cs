@@ -1,4 +1,5 @@
 using ADriveMouseSimulatorForm.App.Services;
+using Serilog;
 
 namespace ADriveMouseSimulatorForm
 {
@@ -21,6 +22,20 @@ namespace ADriveMouseSimulatorForm
 
         private static void OnStart()
         {
+            Log.Logger = new LoggerConfiguration()
+                        .MinimumLevel.Debug() // Записываем все логи от уровня Debug и выше
+                        .WriteTo.Debug() // Вывод в окно Output Visual Studio (для отладки)
+                        .WriteTo.File(@"logs\log.txt", rollingInterval: RollingInterval.Day) // Логи в файл
+                        .WriteTo.SQLite(@"logs\app.db") // Пример для Raycoon.Serilog.Sinks.SQLite и SQLiteSink
+                        .CreateLogger();
+
+            Application.ThreadException += (sender, e) =>
+            {
+                Log.Error(e.Exception, e?.Exception.Message ?? string.Empty);
+                MessageBox.Show("Произошла ошибка. Приложение продолжит работу.");
+            };
+
+            Log.Information("Приложение запускается...");
         }
     }
 }

@@ -5,6 +5,8 @@ using ADriveMouseSimulatorForm.App.UI;
 using ClosedXML.Excel;
 using NHotkey;
 using NHotkey.WindowsForms;
+using Serilog;
+using System.CodeDom;
 using static System.Net.WebRequestMethods;
 
 namespace ADriveMouseSimulatorForm
@@ -121,6 +123,7 @@ namespace ADriveMouseSimulatorForm
 
         private void button1_Click(object sender, EventArgs e)
         {
+             //throw new Exception("qqq");
             new PaperTicketForm().ShowDialog();
         }
 

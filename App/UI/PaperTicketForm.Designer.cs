@@ -37,12 +37,13 @@
             label3 = new Label();
             label4 = new Label();
             button3 = new Button();
+            textBoxTheme = new TextBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // button1
             // 
-            button1.Location = new Point(356, 280);
+            button1.Location = new Point(362, 550);
             button1.Name = "button1";
             button1.Size = new Size(191, 23);
             button1.TabIndex = 0;
@@ -54,14 +55,14 @@
             // 
             pictureBox1.Location = new Point(4, 4);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(543, 276);
+            pictureBox1.Size = new Size(955, 540);
             pictureBox1.TabIndex = 1;
             pictureBox1.TabStop = false;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(6, 288);
+            label1.Location = new Point(12, 558);
             label1.Name = "label1";
             label1.Size = new Size(38, 15);
             label1.TabIndex = 2;
@@ -70,7 +71,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(67, 288);
+            label2.Location = new Point(73, 558);
             label2.Name = "label2";
             label2.Size = new Size(38, 15);
             label2.TabIndex = 3;
@@ -78,7 +79,7 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(553, 240);
+            textBox1.Location = new Point(974, 260);
             textBox1.Multiline = true;
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(162, 34);
@@ -87,7 +88,7 @@
             // 
             // button2
             // 
-            button2.Location = new Point(553, 280);
+            button2.Location = new Point(974, 300);
             button2.Name = "button2";
             button2.Size = new Size(162, 23);
             button2.TabIndex = 5;
@@ -99,7 +100,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 40F);
-            label3.Location = new Point(553, 60);
+            label3.Location = new Point(974, 80);
             label3.Name = "label3";
             label3.Size = new Size(172, 72);
             label3.TabIndex = 6;
@@ -108,7 +109,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(562, 9);
+            label4.Location = new Point(983, 29);
             label4.Name = "label4";
             label4.Size = new Size(38, 15);
             label4.TabIndex = 7;
@@ -116,7 +117,7 @@
             // 
             // button3
             // 
-            button3.Location = new Point(159, 280);
+            button3.Location = new Point(165, 550);
             button3.Name = "button3";
             button3.Size = new Size(191, 23);
             button3.TabIndex = 8;
@@ -124,11 +125,21 @@
             button3.UseVisualStyleBackColor = true;
             button3.Click += button3_Click;
             // 
+            // textBoxTheme
+            // 
+            textBoxTheme.Location = new Point(976, 170);
+            textBoxTheme.Multiline = true;
+            textBoxTheme.Name = "textBoxTheme";
+            textBoxTheme.Size = new Size(162, 35);
+            textBoxTheme.TabIndex = 9;
+            textBoxTheme.KeyPress += textBoxTheme_KeyPress;
+            // 
             // PaperTicketForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(724, 307);
+            ClientSize = new Size(1178, 585);
+            Controls.Add(textBoxTheme);
             Controls.Add(button3);
             Controls.Add(label4);
             Controls.Add(label3);
@@ -157,5 +168,6 @@
         private Label label3;
         private Label label4;
         private Button button3;
+        private TextBox textBoxTheme;
     }
 }

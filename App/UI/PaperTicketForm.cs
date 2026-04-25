@@ -11,6 +11,9 @@ namespace ADriveMouseSimulatorForm.App.UI
     {
         private List<TicketPaper> _ticketPapers;
         private List<FileInfo> _fileInfoPapers;
+        private List<FileInfo> _fileOrigInfoPapers;
+
+
         private int index = 0;
         public PaperTicketForm()
         {
@@ -20,7 +23,7 @@ namespace ADriveMouseSimulatorForm.App.UI
             label2.Text = string.Empty;
             label3.Text = string.Empty;
             label4.Text = string.Empty;
-
+            textBoxTheme.Text = "1";
 
 
             string filePath = Path.Combine(AppSettings.Instance.PathFolderPNG, "PaperTicket.xlsx");
@@ -35,9 +38,10 @@ namespace ADriveMouseSimulatorForm.App.UI
                 }).ToList();
 
 
-            _fileInfoPapers = GetFindFiles(AppSettings.Instance.PathFolderPNG, new List<string>() { "**/*.png" });
-            label1.Text = (_fileInfoPapers.Count - 1).ToString();
+            _fileOrigInfoPapers = GetFindFiles(AppSettings.Instance.PathFolderPNG, new List<string>() { "**/*.png" });
+            label1.Text = (_fileOrigInfoPapers.Count - 1).ToString();
 
+            SetThemeFiles(1);
             GetTicket(true);
         }
 
@@ -76,18 +80,24 @@ namespace ADriveMouseSimulatorForm.App.UI
 
                 TickeNumber = Convert.ToInt32(Path.GetFileName(x.Path).Split('_')[0]),
                 QuestionNumber = Convert.ToInt32(Path.GetFileName(x.Path).Split('_')[1]),
-                //Theme = Convert.ToInt32(Path.GetFileName(x.Path).Split('_')[2])
+                Theme = Convert.ToInt32((Path.GetFileName(x.Path).Split('_')[2]).Replace(".PNG", "", StringComparison.OrdinalIgnoreCase))
             }).ToList();
+        }
+
+
+        public void SetThemeFiles(int theme)
+        {
+            _fileInfoPapers = _fileOrigInfoPapers.Where(x => x.Theme == theme).ToList();
+            label1.Text = (_fileInfoPapers.Count - 1).ToString();
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
-
         }
 
         public void GetTicket(bool isNext)
         {
-            if(isNext)
+            if (isNext)
                 index++;
             else
                 index--;
@@ -98,6 +108,8 @@ namespace ADriveMouseSimulatorForm.App.UI
             if (index == 0)
                 index = 1;
 
+            if (_fileInfoPapers.Count() == 0)
+               return;
 
             label2.Text = index.ToString();
 
@@ -160,11 +172,10 @@ namespace ADriveMouseSimulatorForm.App.UI
             if (!char.IsDigit(e.KeyChar) && e.KeyChar != '\b')
                 e.Handled = true;
 
-            if (e.KeyChar == (char)Keys.Enter) 
+            if (e.KeyChar == (char)Keys.Enter)
             {
                 e.Handled = true;
-                //this.SelectNextControl((Control)sender, true, true, true, true);
-                button2_Click(null,EventArgs.Empty);
+                button2_Click(null, EventArgs.Empty);
                 button1.Focus();
             }
         }
@@ -173,6 +184,21 @@ namespace ADriveMouseSimulatorForm.App.UI
         {
             GetTicket(false);
             textBox1.Focus();
+        }
+
+        private void textBoxTheme_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && e.KeyChar != '\b')
+                e.Handled = true;
+
+            if (e.KeyChar == (char)Keys.Enter)
+            { 
+                SetThemeFiles(Convert.ToInt32(textBoxTheme.Text));
+                index = 0;
+                label2.Text = string.Empty;
+                label3.Text = string.Empty;
+                label4.Text = string.Empty;
+            }
         }
     }
 }

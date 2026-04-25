@@ -1,6 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 
-namespace ADriveMouseSimulatorForm
+namespace ADriveMouseSimulatorForm.App.BL
 {
     public class MouseSimulator
     {

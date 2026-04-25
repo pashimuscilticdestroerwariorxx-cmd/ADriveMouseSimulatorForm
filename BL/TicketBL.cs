@@ -1,4 +1,6 @@
-﻿namespace ADriveMouseSimulatorForm.BL
+﻿using ADriveMouseSimulatorForm.App.Models;
+
+namespace ADriveMouseSimulatorForm.BL
 {
     public class TicketBL
     {
