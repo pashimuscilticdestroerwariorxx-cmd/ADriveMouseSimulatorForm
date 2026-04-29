@@ -2,12 +2,8 @@ using ADriveMouseSimulatorForm.App;
 using ADriveMouseSimulatorForm.App.BL;
 using ADriveMouseSimulatorForm.App.Models;
 using ADriveMouseSimulatorForm.App.UI;
-using ClosedXML.Excel;
 using NHotkey;
 using NHotkey.WindowsForms;
-using Serilog;
-using System.CodeDom;
-using static System.Net.WebRequestMethods;
 
 namespace ADriveMouseSimulatorForm
 {
@@ -21,9 +17,11 @@ namespace ADriveMouseSimulatorForm
             InitializeComponent();
             this.textBox3.Text = "1";
             this.label1.Text = "";
+            this.labelTotalTicket.Text = "";
+
             TicketBL = new TicketBL();
             HotkeyManager.Current.AddOrReplace("MyHotkey", Keys.Control | Keys.R, OnHotkeyPressed);
-            HotkeyManager.Current.AddOrReplace("MyHotkeySpecTicket", Keys.Control | Keys.S, OnHotkeyAddSpecTicket);
+            //HotkeyManager.Current.AddOrReplace("MyHotkeySpecTicket", Keys.Control | Keys.S, OnHotkeyAddSpecTicket);
         }
 
         private void OnHotkeyAddSpecTicket(object? sender, HotkeyEventArgs e)
@@ -39,7 +37,6 @@ namespace ADriveMouseSimulatorForm
             var mouseArgs = new MouseEventArgs(MouseButtons.Left, 1, 0, 0, 0);
             this.buttonTicket_MouseUp(null, mouseArgs);
             e.Handled = true;
-
         }
 
         private void button4_Click(object sender, EventArgs e)
@@ -123,13 +120,27 @@ namespace ADriveMouseSimulatorForm
 
         private void button1_Click(object sender, EventArgs e)
         {
-             //throw new Exception("qqq");
             new PaperTicketForm().ShowDialog();
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
             AppSettings.Instance.Save();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void labelTotalTicket_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

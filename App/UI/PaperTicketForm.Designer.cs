@@ -28,127 +28,151 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
+            buttonNext = new Button();
             pictureBox1 = new PictureBox();
-            label1 = new Label();
-            label2 = new Label();
+            labelCountTicket = new Label();
+            labelCounterTicket = new Label();
             textBox1 = new TextBox();
-            button2 = new Button();
-            label3 = new Label();
-            label4 = new Label();
-            button3 = new Button();
+            buttonAnswer = new Button();
+            labelAnswer = new Label();
+            labelInfoTicket = new Label();
+            buttonPrevious = new Button();
             textBoxTheme = new TextBox();
+            comboBoxTreningType = new ComboBox();
+            buttonOpenFolder = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
-            // button1
+            // buttonNext
             // 
-            button1.Location = new Point(362, 550);
-            button1.Name = "button1";
-            button1.Size = new Size(191, 23);
-            button1.TabIndex = 0;
-            button1.Text = "Следующий";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            buttonNext.Location = new Point(362, 554);
+            buttonNext.Name = "buttonNext";
+            buttonNext.Size = new Size(191, 23);
+            buttonNext.TabIndex = 0;
+            buttonNext.Text = "Следующий";
+            buttonNext.UseVisualStyleBackColor = true;
+            buttonNext.Click += buttonNext_Click;
             // 
             // pictureBox1
             // 
-            pictureBox1.Location = new Point(4, 4);
+            pictureBox1.Location = new Point(6, 4);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(955, 540);
+            pictureBox1.Size = new Size(1034, 540);
             pictureBox1.TabIndex = 1;
             pictureBox1.TabStop = false;
+            pictureBox1.Paint += pictureBox1_Paint;
             // 
-            // label1
+            // labelCountTicket
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(12, 558);
-            label1.Name = "label1";
-            label1.Size = new Size(38, 15);
-            label1.TabIndex = 2;
-            label1.Text = "label1";
+            labelCountTicket.AutoSize = true;
+            labelCountTicket.Location = new Point(12, 558);
+            labelCountTicket.Name = "labelCountTicket";
+            labelCountTicket.Size = new Size(25, 15);
+            labelCountTicket.TabIndex = 2;
+            labelCountTicket.Text = "100";
             // 
-            // label2
+            // labelCounterTicket
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(73, 558);
-            label2.Name = "label2";
-            label2.Size = new Size(38, 15);
-            label2.TabIndex = 3;
-            label2.Text = "label2";
+            labelCounterTicket.AutoSize = true;
+            labelCounterTicket.Location = new Point(73, 558);
+            labelCounterTicket.Name = "labelCounterTicket";
+            labelCounterTicket.Size = new Size(38, 15);
+            labelCounterTicket.TabIndex = 3;
+            labelCounterTicket.Text = "label2";
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(974, 260);
+            textBox1.Location = new Point(1046, 261);
             textBox1.Multiline = true;
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(162, 34);
             textBox1.TabIndex = 4;
             textBox1.KeyPress += textBox1_KeyPress;
             // 
-            // button2
+            // buttonAnswer
             // 
-            button2.Location = new Point(974, 300);
-            button2.Name = "button2";
-            button2.Size = new Size(162, 23);
-            button2.TabIndex = 5;
-            button2.Text = "Ответ";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click;
+            buttonAnswer.Location = new Point(1046, 301);
+            buttonAnswer.Name = "buttonAnswer";
+            buttonAnswer.Size = new Size(162, 23);
+            buttonAnswer.TabIndex = 5;
+            buttonAnswer.Text = "Ответ";
+            buttonAnswer.UseVisualStyleBackColor = true;
+            buttonAnswer.Click += buttonAnswer_Click;
             // 
-            // label3
+            // labelAnswer
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 40F);
-            label3.Location = new Point(974, 80);
-            label3.Name = "label3";
-            label3.Size = new Size(172, 72);
-            label3.TabIndex = 6;
-            label3.Text = "label3";
+            labelAnswer.AutoSize = true;
+            labelAnswer.Font = new Font("Segoe UI", 40F);
+            labelAnswer.Location = new Point(1057, 81);
+            labelAnswer.Name = "labelAnswer";
+            labelAnswer.Size = new Size(172, 72);
+            labelAnswer.TabIndex = 6;
+            labelAnswer.Text = "label3";
             // 
-            // label4
+            // labelInfoTicket
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(983, 29);
-            label4.Name = "label4";
-            label4.Size = new Size(38, 15);
-            label4.TabIndex = 7;
-            label4.Text = "label4";
+            labelInfoTicket.AutoSize = true;
+            labelInfoTicket.Location = new Point(1057, 30);
+            labelInfoTicket.Name = "labelInfoTicket";
+            labelInfoTicket.Size = new Size(38, 15);
+            labelInfoTicket.TabIndex = 7;
+            labelInfoTicket.Text = "label4";
             // 
-            // button3
+            // buttonPrevious
             // 
-            button3.Location = new Point(165, 550);
-            button3.Name = "button3";
-            button3.Size = new Size(191, 23);
-            button3.TabIndex = 8;
-            button3.Text = "Предыдущий";
-            button3.UseVisualStyleBackColor = true;
-            button3.Click += button3_Click;
+            buttonPrevious.Location = new Point(165, 554);
+            buttonPrevious.Name = "buttonPrevious";
+            buttonPrevious.Size = new Size(191, 23);
+            buttonPrevious.TabIndex = 8;
+            buttonPrevious.Text = "Предыдущий";
+            buttonPrevious.UseVisualStyleBackColor = true;
+            buttonPrevious.Click += buttonPrevious_Click;
             // 
             // textBoxTheme
             // 
-            textBoxTheme.Location = new Point(976, 170);
+            textBoxTheme.Location = new Point(1046, 156);
             textBoxTheme.Multiline = true;
             textBoxTheme.Name = "textBoxTheme";
             textBoxTheme.Size = new Size(162, 35);
             textBoxTheme.TabIndex = 9;
             textBoxTheme.KeyPress += textBoxTheme_KeyPress;
             // 
+            // comboBoxTreningType
+            // 
+            comboBoxTreningType.FormattingEnabled = true;
+            comboBoxTreningType.Location = new Point(1046, 4);
+            comboBoxTreningType.Name = "comboBoxTreningType";
+            comboBoxTreningType.Size = new Size(201, 23);
+            comboBoxTreningType.TabIndex = 10;
+            comboBoxTreningType.SelectedIndexChanged += comboBoxTreningType_SelectedIndexChanged;
+            // 
+            // buttonOpenFolder
+            // 
+            buttonOpenFolder.Location = new Point(1056, 550);
+            buttonOpenFolder.Name = "buttonOpenFolder";
+            buttonOpenFolder.Size = new Size(191, 23);
+            buttonOpenFolder.TabIndex = 11;
+            buttonOpenFolder.Text = "Открыть папку ";
+            buttonOpenFolder.UseVisualStyleBackColor = true;
+            buttonOpenFolder.Click += buttonOpenFolder_Click;
+            // 
             // PaperTicketForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1178, 585);
+            ClientSize = new Size(1249, 585);
+            Controls.Add(buttonOpenFolder);
+            Controls.Add(comboBoxTreningType);
             Controls.Add(textBoxTheme);
-            Controls.Add(button3);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(button2);
+            Controls.Add(buttonPrevious);
+            Controls.Add(labelInfoTicket);
+            Controls.Add(labelAnswer);
+            Controls.Add(buttonAnswer);
             Controls.Add(textBox1);
-            Controls.Add(label2);
-            Controls.Add(label1);
+            Controls.Add(labelCounterTicket);
+            Controls.Add(labelCountTicket);
             Controls.Add(pictureBox1);
-            Controls.Add(button1);
+            Controls.Add(buttonNext);
             Name = "PaperTicketForm";
             Text = "Form1";
             Load += Form1_Load;
@@ -159,15 +183,17 @@
 
         #endregion
 
-        private Button button1;
+        private Button buttonNext;
         private PictureBox pictureBox1;
-        private Label label1;
-        private Label label2;
+        private Label labelCountTicket;
+        private Label labelCounterTicket;
         private TextBox textBox1;
-        private Button button2;
-        private Label label3;
-        private Label label4;
-        private Button button3;
+        private Button buttonAnswer;
+        private Label labelAnswer;
+        private Label labelInfoTicket;
+        private Button buttonPrevious;
         private TextBox textBoxTheme;
+        private ComboBox comboBoxTreningType;
+        private Button buttonOpenFolder;
     }
 }

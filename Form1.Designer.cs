@@ -54,15 +54,16 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(3, 7);
+            label1.Location = new Point(3, 4);
             label1.Name = "label1";
             label1.Size = new Size(38, 15);
             label1.TabIndex = 5;
             label1.Text = "label1";
+            label1.Click += label1_Click;
             // 
             // textBox3
             // 
-            textBox3.Location = new Point(3, 38);
+            textBox3.Location = new Point(3, 42);
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(206, 23);
             textBox3.TabIndex = 7;
@@ -99,10 +100,12 @@
             // labelTotalTicket
             // 
             labelTotalTicket.AutoSize = true;
-            labelTotalTicket.Location = new Point(3, 321);
+            labelTotalTicket.Location = new Point(3, 19);
             labelTotalTicket.Name = "labelTotalTicket";
-            labelTotalTicket.Size = new Size(0, 15);
+            labelTotalTicket.Size = new Size(90, 15);
             labelTotalTicket.TabIndex = 13;
+            labelTotalTicket.Text = "labelTotalTicket";
+            labelTotalTicket.Click += labelTotalTicket_Click;
             // 
             // checkSaveTicket
             // 
@@ -163,6 +166,7 @@
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "Form1";
             Text = "App.ADrive";
+            Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
         }

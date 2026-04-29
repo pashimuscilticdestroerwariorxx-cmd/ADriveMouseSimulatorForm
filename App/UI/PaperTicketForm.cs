@@ -1,94 +1,59 @@
-﻿using ADriveMouseSimulatorForm.App.Models;
-using ClosedXML.Excel;
-using Microsoft.Extensions.FileSystemGlobbing;
-using Microsoft.Extensions.FileSystemGlobbing.Abstractions;
-using System.Data;
+﻿using ADriveMouseSimulatorForm.App.BL;
+using ADriveMouseSimulatorForm.App.Interfaces;
+using System.Diagnostics;
 using FileInfo = ADriveMouseSimulatorForm.App.Models.FileInfo;
 
 namespace ADriveMouseSimulatorForm.App.UI
 {
     public partial class PaperTicketForm : Form
     {
-        private List<TicketPaper> _ticketPapers;
-        private List<FileInfo> _fileInfoPapers;
-        private List<FileInfo> _fileOrigInfoPapers;
+        private List<FileInfo> _themeFileTicket;
+        private List<FileInfo> _allFileTicket;
+        private ITicket _ticket { get; set; }
+        private int _index = 0;
+        private int _stateAnswer { get; set; } = 0;
 
-
-        private int index = 0;
         public PaperTicketForm()
         {
             InitializeComponent();
 
-            label1.Text = string.Empty;
-            label2.Text = string.Empty;
-            label3.Text = string.Empty;
-            label4.Text = string.Empty;
+            comboBoxTreningType.Items.AddRange(new string[] { "Бумажные билеты", "ADrive" });
+            comboBoxTreningType.SelectedIndex = 0;
+            comboBoxTreningType.DropDownStyle = ComboBoxStyle.DropDownList;
+        }
+        public void SetTrening()
+        {
+            labelCountTicket.Text = string.Empty;
             textBoxTheme.Text = "1";
 
-
-            string filePath = Path.Combine(AppSettings.Instance.PathFolderPNG, "PaperTicket.xlsx");
-            var workbook = new XLWorkbook(filePath);
-            var worksheet = workbook.Worksheet(1);
-            _ticketPapers = worksheet.RowsUsed()
-                .Take(56)
-                .Select(row => new TicketPaper
-                {
-                    Id = row.Cell(1).GetValue<int>(),
-                    ListValid = row.Cells(1, 11).Select(c => c.GetValue<int>()).ToList()
-                }).ToList();
-
-
-            _fileOrigInfoPapers = GetFindFiles(AppSettings.Instance.PathFolderPNG, new List<string>() { "**/*.png" });
-            label1.Text = (_fileOrigInfoPapers.Count - 1).ToString();
+            _allFileTicket = _ticket.GetFindFiles(AppSettings.Instance.PathFolderPNG, new List<string>() { "**/*.png" });
+            labelCountTicket.Text = (_allFileTicket.Count - 1).ToString();
 
             SetThemeFiles(1);
-            GetTicket(true);
         }
-
-        public List<FileInfo> GetFindFiles(string soursePath, List<string>? listFindType = null, List<string>? listFindLoop = null)
-        {
-            var matcher = new Matcher();
-
-            if (listFindType is not null)
-            {
-                if (listFindType.Count == 0)
-                    matcher.AddInclude("**/*.*");
-                else
-                    foreach (var file in listFindType)
-                        matcher.AddInclude(file);
-            }
-
-            if (listFindLoop is not null)
-                foreach (var file in listFindLoop)
-                    matcher.AddExclude(file);
-
-
-            var result = matcher.Execute(new DirectoryInfoWrapper(new DirectoryInfo(soursePath)));
-
-            if (!result.HasMatches)
-                return new List<FileInfo>();
-
-            return result.Files.Select(x => new FileInfo()
-            {
-                FullPath = Path.Combine(soursePath, x.Path.Replace('/', '\\'))
-                                                           ,
-                Path = x.Path.Replace('/', '\\')
-                                                           ,
-                Name = Path.GetFileName(x.Path)
-                                                           ,
-                Type = Path.GetExtension(x.Path),
-
-                TickeNumber = Convert.ToInt32(Path.GetFileName(x.Path).Split('_')[0]),
-                QuestionNumber = Convert.ToInt32(Path.GetFileName(x.Path).Split('_')[1]),
-                Theme = Convert.ToInt32((Path.GetFileName(x.Path).Split('_')[2]).Replace(".PNG", "", StringComparison.OrdinalIgnoreCase))
-            }).ToList();
-        }
-
 
         public void SetThemeFiles(int theme)
         {
-            _fileInfoPapers = _fileOrigInfoPapers.Where(x => x.Theme == theme).ToList();
-            label1.Text = (_fileInfoPapers.Count - 1).ToString();
+            if(theme == 0)
+                _themeFileTicket = _allFileTicket.ToList();
+            else
+                _themeFileTicket = _allFileTicket.Where(x => x.Theme == theme).ToList();
+            
+            
+            
+            labelCountTicket.Text = (_themeFileTicket.Count - 1).ToString();
+            _index = 0;
+
+            if (_themeFileTicket.Count == 0)
+            {
+                labelCountTicket.Text = "0";
+                pictureBox1.Image = null;
+            }
+
+            labelCounterTicket.Text = string.Empty;
+            labelAnswer.Text = string.Empty;
+            labelInfoTicket.Text = string.Empty;
+            GetTicket(true);
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -98,24 +63,20 @@ namespace ADriveMouseSimulatorForm.App.UI
         public void GetTicket(bool isNext)
         {
             if (isNext)
-                index++;
+                _index++;
             else
-                index--;
+                _index--;
 
-            if (index >= _fileInfoPapers.Count)
-                index = 1;
+            if (_index == 0 || _index == -1 || _index >= _themeFileTicket.Count)
+                _index = 1;
 
-            if (index == 0)
-                index = 1;
+            if (_themeFileTicket.Count() == 0)
+                return;
 
-            if (_fileInfoPapers.Count() == 0)
-               return;
+            labelCounterTicket.Text = _index.ToString();
 
-            label2.Text = index.ToString();
-
-
-            var oFile = _fileInfoPapers[index];
-            label4.Text = "Тема: " + oFile.Theme.ToString() + Environment.NewLine
+            var oFile = _themeFileTicket[_index];
+            labelInfoTicket.Text = "Тема: " + oFile.Theme.ToString() + Environment.NewLine
                         + "Билет: " + oFile.TickeNumber.ToString() + Environment.NewLine
                         + "Вопрос: " + oFile.QuestionNumber.ToString();
 
@@ -128,24 +89,24 @@ namespace ADriveMouseSimulatorForm.App.UI
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Не удалось загрузить изображение:\n{ex.Message}",
-                                "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Не удалось загрузить изображение:\n{ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
-            label3.Text = string.Empty;
-            label3.ForeColor = Color.Black;
+            labelAnswer.Text = string.Empty;
             textBox1.Text = string.Empty;
+
+            _stateAnswer = 0;
+            labelAnswer.ForeColor = GetColor();
+            pictureBox1.Invalidate();
         }
 
-
-
-        private void button1_Click(object sender, EventArgs e)
+        private void buttonNext_Click(object sender, EventArgs e)
         {
             GetTicket(true);
             textBox1.Focus();
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void buttonAnswer_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(textBox1.Text))
                 return;
@@ -155,16 +116,18 @@ namespace ADriveMouseSimulatorForm.App.UI
             if (inputAnswer == 0)
                 return;
 
-            var oFile = _fileInfoPapers[index];
-            var oTicket = _ticketPapers.FirstOrDefault(x => x.Id == oFile.TickeNumber);
-            var correctAnswer = oTicket?.ListValid[oFile.QuestionNumber];
+            var correctAnswer = _ticket.GetNumberAnswers(_themeFileTicket[_index]);
 
-            label3.Text = correctAnswer.ToString();
+            labelAnswer.Text = correctAnswer.ToString();
 
             if (inputAnswer == correctAnswer)
-                label3.ForeColor = Color.Green;
+                _stateAnswer = 1;
             else
-                label3.ForeColor = Color.Red;
+                _stateAnswer = -1;
+
+            labelAnswer.ForeColor = GetColor();
+
+            pictureBox1.Invalidate();
         }
 
         private void textBox1_KeyPress(object sender, KeyPressEventArgs e)
@@ -175,12 +138,12 @@ namespace ADriveMouseSimulatorForm.App.UI
             if (e.KeyChar == (char)Keys.Enter)
             {
                 e.Handled = true;
-                button2_Click(null, EventArgs.Empty);
-                button1.Focus();
+                buttonAnswer_Click(null, EventArgs.Empty);
+                buttonNext.Focus();
             }
         }
 
-        private void button3_Click(object sender, EventArgs e)
+        private void buttonPrevious_Click(object sender, EventArgs e)
         {
             GetTicket(false);
             textBox1.Focus();
@@ -192,13 +155,54 @@ namespace ADriveMouseSimulatorForm.App.UI
                 e.Handled = true;
 
             if (e.KeyChar == (char)Keys.Enter)
-            { 
+            {
                 SetThemeFiles(Convert.ToInt32(textBoxTheme.Text));
-                index = 0;
-                label2.Text = string.Empty;
-                label3.Text = string.Empty;
-                label4.Text = string.Empty;
+                textBox1.Focus();
             }
+        }
+
+        private void comboBoxTreningType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch (comboBoxTreningType?.SelectedItem?.ToString())
+            {
+                case "Бумажные билеты":
+                    _ticket = new PaperTicketBL();
+                    break;
+                case "ADrive":
+                    _ticket = new ADriveTicketBL();
+                    break;
+            }
+            SetTrening();
+        }
+
+        private Color GetColor()
+        {
+            Color borderColor = this.BackColor;
+            switch (_stateAnswer)
+            {
+                case -1:
+                    borderColor = Color.Red;
+                    break;
+                case 1:
+                    borderColor = Color.Green;
+                    break;
+            }
+            return borderColor;
+        }
+
+        private void pictureBox1_Paint(object sender, PaintEventArgs e)
+        {
+            using (Pen pen = new Pen(GetColor(), 8))
+            {
+                Rectangle rect = new Rectangle(0, 0, pictureBox1.Width - 1, pictureBox1.Height - 1);
+                e.Graphics.DrawRectangle(pen, rect);
+            }
+        }
+
+        private void buttonOpenFolder_Click(object sender, EventArgs e)
+        {
+            if (Directory.Exists(AppSettings.Instance.PathFolderPNG))
+                Process.Start("explorer.exe", AppSettings.Instance.PathFolderPNG);
         }
     }
 }
