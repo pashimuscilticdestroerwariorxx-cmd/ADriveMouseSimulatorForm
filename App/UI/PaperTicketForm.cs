@@ -16,11 +16,13 @@ namespace ADriveMouseSimulatorForm.App.UI
         public PaperTicketForm()
         {
             InitializeComponent();
+            this.KeyPreview = true;
 
             comboBoxTreningType.Items.AddRange(new string[] { "Бумажные билеты", "ADrive" });
             comboBoxTreningType.SelectedIndex = 0;
             comboBoxTreningType.DropDownStyle = ComboBoxStyle.DropDownList;
         }
+
         public void SetTrening()
         {
             labelCountTicket.Text = string.Empty;
@@ -34,13 +36,13 @@ namespace ADriveMouseSimulatorForm.App.UI
 
         public void SetThemeFiles(int theme)
         {
-            if(theme == 0)
+            if (theme == 0)
                 _themeFileTicket = _allFileTicket.ToList();
             else
                 _themeFileTicket = _allFileTicket.Where(x => x.Theme == theme).ToList();
-            
-            
-            
+
+
+
             labelCountTicket.Text = (_themeFileTicket.Count - 1).ToString();
             _index = 0;
 
@@ -203,6 +205,18 @@ namespace ADriveMouseSimulatorForm.App.UI
         {
             if (Directory.Exists(AppSettings.Instance.PathFolderPNG))
                 Process.Start("explorer.exe", AppSettings.Instance.PathFolderPNG);
+        }
+
+        private void PaperTicketForm_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+                this.Close();
+
+            if (e.KeyCode == Keys.Right)
+                buttonNext_Click(null, EventArgs.Empty);
+
+            if (e.KeyCode == Keys.Left)
+                buttonPrevious_Click(null, EventArgs.Empty);
         }
     }
 }

@@ -176,6 +176,7 @@
             Name = "PaperTicketForm";
             Text = "Form1";
             Load += Form1_Load;
+            KeyDown += PaperTicketForm_KeyDown;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();

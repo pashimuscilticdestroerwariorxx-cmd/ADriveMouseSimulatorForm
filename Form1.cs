@@ -4,6 +4,7 @@ using ADriveMouseSimulatorForm.App.Models;
 using ADriveMouseSimulatorForm.App.UI;
 using NHotkey;
 using NHotkey.WindowsForms;
+using Updatum;
 
 namespace ADriveMouseSimulatorForm
 {
@@ -128,9 +129,59 @@ namespace ADriveMouseSimulatorForm
             AppSettings.Instance.Save();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        internal static readonly UpdatumManager AppUpdater = new("sn4k3", "UVtools")
+        {
+            InstallUpdateWindowsInstallerArguments = "/qb" // Displays a basic user interface for MSI package
+        };
+
+        private async void Form1_Load(object sender, EventArgs e)
         {
 
+            //try
+            //{
+            //    // Check for updates
+            //    // Return true if a new version is available, otherwise false
+            //    var updateFound = await AppUpdater.CheckForUpdatesAsync();
+
+            //    // Stop if no update is found
+            //    if (!updateFound) return;
+
+            //    // Optional show a message to the user with the changelog
+            //    Console.WriteLine("Changelog:");
+            //    Console.WriteLine(AppUpdater.GetChangelog());
+
+            //    // Downloads the update to temporary folder.
+            //    // Returns a UpdatumDownloadAsset object with the download information
+            //    // Returns null if failed to download the asset
+            //    var downloadedAsset = await AppUpdater.DownloadUpdateAsync();
+
+            //    if (downloadedAsset == null)
+            //    {
+            //        Console.WriteLine("Failed to download the update.");
+            //        return;
+            //    }
+
+            //    // You can manually handle the installation or call the Install method:
+            //    // Returns false if the installation failed ortherwise it will never return true as the process will be terminated to complete the installation.
+            //    await AppUpdater.InstallUpdateAsync(downloadedAsset);
+            //}
+            //catch (Exception ex)
+            //{
+            //    // Handle exceptions
+            //    Console.WriteLine($"Error: {ex.Message}");
+            //}
+
+
+
+
+            //var githubUpdater = new Updater("YourGitHubUsername", "YourRepoName");
+
+            //// Проверяем наличие обновлений
+            //if (await githubUpdater.CheckForUpdatesAsync())
+            //{
+            //    // Загружаем и запускаем установщик (обычно .exe или .msi файл из релиза)
+            //    githubUpdater.DownloadAndInstallUpdate();
+            //}
         }
 
         private void labelTotalTicket_Click(object sender, EventArgs e)
