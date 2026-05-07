@@ -18,18 +18,18 @@ namespace ADriveMouseSimulatorForm.App.UI
             InitializeComponent();
             this.KeyPreview = true;
 
-            comboBoxTreningType.Items.AddRange(new string[] { "Бумажные билеты", "ADrive" });
+            comboBoxTreningType.Items.AddRange(new string[] { "Бумажные билеты", "ADrive", "Новый поворот"});
             comboBoxTreningType.SelectedIndex = 0;
             comboBoxTreningType.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
         public void SetTrening()
         {
-            labelCountTicket.Text = string.Empty;
+            //labelCountTicket.Text = string.Empty;
             textBoxTheme.Text = "1";
 
             _allFileTicket = _ticket.GetFindFiles(AppSettings.Instance.PathFolderPNG, new List<string>() { "**/*.png" });
-            labelCountTicket.Text = (_allFileTicket.Count - 1).ToString();
+            //labelCountTicket.Text = (_allFileTicket.Count - 1).ToString();
 
             SetThemeFiles(1);
         }
@@ -41,18 +41,16 @@ namespace ADriveMouseSimulatorForm.App.UI
             else
                 _themeFileTicket = _allFileTicket.Where(x => x.Theme == theme).ToList();
 
-
-
-            labelCountTicket.Text = (_themeFileTicket.Count - 1).ToString();
+            labelCounterTicket.Tag = (_themeFileTicket.Count - 1).ToString();
             _index = 0;
 
             if (_themeFileTicket.Count == 0)
             {
-                labelCountTicket.Text = "0";
+                labelCounterTicket.Text = "0";
                 pictureBox1.Image = null;
             }
 
-            labelCounterTicket.Text = string.Empty;
+            //labelCounterTicket.Text = string.Empty;
             labelAnswer.Text = string.Empty;
             labelInfoTicket.Text = string.Empty;
             GetTicket(true);
@@ -75,11 +73,11 @@ namespace ADriveMouseSimulatorForm.App.UI
             if (_themeFileTicket.Count() == 0)
                 return;
 
-            labelCounterTicket.Text = _index.ToString();
+            labelCounterTicket.Text = $"{labelCounterTicket.Tag}/{_index.ToString()}";
 
             var oFile = _themeFileTicket[_index];
             labelInfoTicket.Text = "Тема: " + oFile.Theme.ToString() + Environment.NewLine
-                        + "Билет: " + oFile.TickeNumber.ToString() + Environment.NewLine
+                        + "Билет: " + oFile.TicketNumber.ToString() + Environment.NewLine
                         + "Вопрос: " + oFile.QuestionNumber.ToString();
 
             try
@@ -165,6 +163,8 @@ namespace ADriveMouseSimulatorForm.App.UI
 
         private void comboBoxTreningType_SelectedIndexChanged(object sender, EventArgs e)
         {
+            pictureBox1.SizeMode = PictureBoxSizeMode.Normal;
+
             switch (comboBoxTreningType?.SelectedItem?.ToString())
             {
                 case "Бумажные билеты":
@@ -173,8 +173,13 @@ namespace ADriveMouseSimulatorForm.App.UI
                 case "ADrive":
                     _ticket = new ADriveTicketBL();
                     break;
+                case "Новый поворот":
+                    _ticket = new NoviPovorotTicketBL();
+                    pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+                    break;
             }
             SetTrening();
+            textBoxTheme.Focus();
         }
 
         private Color GetColor()
@@ -194,7 +199,7 @@ namespace ADriveMouseSimulatorForm.App.UI
 
         private void pictureBox1_Paint(object sender, PaintEventArgs e)
         {
-            using (Pen pen = new Pen(GetColor(), 8))
+            using (Pen pen = new Pen(GetColor(), 10))
             {
                 Rectangle rect = new Rectangle(0, 0, pictureBox1.Width - 1, pictureBox1.Height - 1);
                 e.Graphics.DrawRectangle(pen, rect);

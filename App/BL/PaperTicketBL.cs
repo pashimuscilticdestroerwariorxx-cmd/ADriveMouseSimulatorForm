@@ -1,7 +1,5 @@
 ﻿using ADriveMouseSimulatorForm.App.Interfaces;
-using ADriveMouseSimulatorForm.App.Models;
 using ClosedXML.Excel;
-using DocumentFormat.OpenXml.Drawing.Charts;
 using Microsoft.Extensions.FileSystemGlobbing;
 using Microsoft.Extensions.FileSystemGlobbing.Abstractions;
 using System.ComponentModel;
@@ -20,9 +18,12 @@ namespace ADriveMouseSimulatorForm.App.BL
     public class PaperTicketBL: ITicket
     {
         private List<TicketAnswers> _listAnswers;
+        public Func<FileInfo, bool> FilterGetTicket { get; set; }
+
         public PaperTicketBL() 
         {
             _listAnswers = GetAnswers();
+            FilterGetTicket = x => x.TicketNumber < 100;
         }
 
         public List<TicketAnswers> GetAnswers()
@@ -72,15 +73,15 @@ namespace ADriveMouseSimulatorForm.App.BL
                                                            ,
                 Type = Path.GetExtension(x.Path),
 
-                TickeNumber = Convert.ToInt32(Path.GetFileName(x.Path).Split('_')[0]),
+                TicketNumber = Convert.ToInt32(Path.GetFileName(x.Path).Split('_')[0]),
                 QuestionNumber = Convert.ToInt32(Path.GetFileName(x.Path).Split('_')[1]),
                 Theme = Convert.ToInt32((Path.GetFileName(x.Path).Split('_')[2]).Replace(".PNG", "", StringComparison.OrdinalIgnoreCase))
-            }).Where(x=> x.TickeNumber < 100).ToList();
+            }).Where(FilterGetTicket).ToList();
         }
 
         public int GetNumberAnswers(FileInfo oFile)
         {
-            var oTicket = _listAnswers.FirstOrDefault(x => x.Id == oFile.TickeNumber);
+            var oTicket = _listAnswers.FirstOrDefault(x => x.Id == oFile.TicketNumber);
             return (int)(oTicket?.ListValid[oFile.QuestionNumber]);
         }
     }

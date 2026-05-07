@@ -1,5 +1,7 @@
 using ADriveMouseSimulatorForm.App.Services;
 using Serilog;
+using Updatum;
+
 
 namespace ADriveMouseSimulatorForm
 {
@@ -36,6 +38,12 @@ namespace ADriveMouseSimulatorForm
             };
 
             Log.Information("Приложение запускается...");
+
+            new Updater().CheckForUpdates();
         }
+
+ 
+
+
     }
 }
